@@ -123,8 +123,3 @@ These are proposed prototype checks, not results from a completed product.
 - InvoiceTrust AI is a proposed product. Its features still need to be tested with people who regularly review business invoices.
 - The prototype will use fictional invoice information and will not make real payments.
 
----
-
-**File name:** `03_prd_and_strategy.md`  
-**Assignment section:** Part C – Decide what to build, and what not to  
-**Marks:** 20
