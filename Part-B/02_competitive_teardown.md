@@ -59,17 +59,17 @@ The extracted information looked complete at first, but the net amount and tax a
 
 ### Dext Upload Evidence
 
-![Dext invoice upload](assets/dext/01_dext_upload_receipt.png)
+[Dext invoice upload](assets/dext/01_dext_upload_receipt.png)
 
 ### Dext Extraction Evidence
 
-![Dext extracted details 1](assets/dext/02.1_dext_extracted_details.png)
+[Dext extracted details 1](assets/dext/02.1_dext_extracted_details.png)
 
-![Dext extracted details 2](assets/dext/02.2_dext_extracted_details.png)
+[Dext extracted details 2](assets/dext/02.2_dext_extracted_details.png)
 
-![Dext extracted details 3](assets/dext/02.3_dext_extracted_details.png)
+[Dext extracted details 3](assets/dext/02.3_dext_extracted_details.png)
 
-![Dext extracted details 4](assets/dext/02.4_dext_extracted_details.png)
+[Dext extracted details 4](assets/dext/02.4_dext_extracted_details.png)
 
 ### Task 2: Reviewing and Correcting Extracted Information
 
@@ -93,7 +93,7 @@ Although Dext provided editing options and a validation warning, users still nee
 
 ### Dext Activity History
 
-![Dext activity history](assets/dext/03_dext_history.png)
+[Dext activity history](assets/dext/03_dext_history.png)
 
 ## 4. Tool 2: Zoho Expense
 
@@ -126,11 +126,11 @@ Users may still need to open the original document and manually check important 
 
 ### Zoho Expense Upload Evidence
 
-![Zoho receipt upload](assets/zoho/01_upload_receipt.png)
+[Zoho receipt upload](assets/zoho/01_upload_receipt.png)
 
 ### Zoho Expense Details
 
-![Zoho extracted expense details](assets/zoho/02_extracted_expense_details.png)
+[Zoho extracted expense details](assets/zoho/02_extracted_expense_details.png)
 
 ### Task 2: Reviewing the Expense and Checking Activity History
 
@@ -152,7 +152,7 @@ The history provided useful information about the expense creation and subsequen
 
 ### Zoho Expense Activity History
 
-![Zoho expense history](assets/zoho/03_expense_history.png)
+[Zoho expense history](assets/zoho/03_expense_history.png)
 
 ## 5. Comparative Analysis
 
