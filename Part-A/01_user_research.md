@@ -204,8 +204,12 @@ The next research step should be to test this workflow with people who regularly
 
 ## Evidence
 
-- **Survey questionnaire:** `02_Google_Forms_Questionnaire.pdf`
-- **Google Forms response charts and written feedback:** `03_Google_Forms_Response_Summary.pdf`
-- Add the live Google Forms URL here: https://docs.google.com/forms/d/e/1FAIpQLSdkAUkReYfbxhE7oqx-Ut1zHydwQezrZHBiDwzWUkf4ezIC2g/viewform
+The following documents provide supporting evidence for the user research conducted through Google Forms.
 
-Before publishing, check that the questionnaire PDF does not expose the form owner's account email or any personal information. Do not upload an unredacted response spreadsheet containing respondent names, email addresses, timestamps or other identifying details.
+1. **Survey Questionnaire:** [View Google Forms Questionnaire PDF](./02_Google_Forms_Questionnaire.pdf)
+
+2. **Response Summary:** [View Google Forms Response Summary PDF](./03_Google_Forms_Response_Summary.pdf)
+
+3. **Live Google Form:** [Open Survey Form](https://docs.google.com/forms/d/e/1FAIpQLSdkAUkReYfbxhE7oqx-Ut1zHydwQezrZHBjDwzWUkf4ezIC2g/viewform)
+
+**Privacy Note:** Respondent identities and personal information have not been included in the public research report. The raw response spreadsheet is not shared publicly to protect respondent privacy.
