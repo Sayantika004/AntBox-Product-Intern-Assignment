@@ -210,6 +210,6 @@ The following documents provide supporting evidence for the user research conduc
 
 2. **Response Summary:** [View Google Forms Response Summary PDF](./03_Google_Forms_Response_Summary.pdf)
 
-3. **Live Google Form:** [Open Survey Form](https://docs.google.com/forms/d/e/1FAIpQLSdkAUkReYfbxhE7oqx-Ut1zHydwQezrZHBjDwzWUkf4ezIC2g/viewform)
+3. **Live Google Form:** [Open Survey Form](https://docs.google.com/forms/d/e/1FAIpQLSdkAUkReYfbxhE7oqx-Ut1zHydwQezrZHBiDwzWUkf4ezIC2g/viewform)
 
 **Privacy Note:** Respondent identities and personal information have not been included in the public research report. The raw response spreadsheet is not shared publicly to protect respondent privacy.
