@@ -29,31 +29,14 @@ The workflow is intended to support invoice review. It does not make payments.
 
 ## 3. Workflow Screenshots
 
-The following screenshots show the UiPath workflow and its main components.
+The screenshots are stored in the `Part-D/assets/` folder. Click any filename below to open the corresponding PNG image directly in the GitHub repository.
 
-### Complete Invoice Processing Workflow
-
-![Complete Invoice Processing Workflow](./assets/01_Workflow.png)
-
-### Data Extraction Agent
-
-![Data Extraction Agent](./assets/02_DataExtraction%20Agent.png)
-
-### Discrepancy Investigation Agent
-
-![Discrepancy Investigation Agent](./assets/03_DiscrepencyInvestigation%20Agent.png)
-
-### Quick Form – Human Review
-
-![Quick Form](./assets/04_QuickForm.png)
-
-### Successful Debug Execution
-
-![Successful Debug Execution](./assets/05_SucessfulDebuggingExecution.png)
-
-### Generated Review Email
-
-![Generated Review Email](./assets/06_Generated%20Email.png)
+1. [01 – Complete Invoice Processing Workflow](./assets/01_Workflow.png)
+2. [02 – Data Extraction Agent](./assets/02_DataExtraction%20Agent.png)
+3. [03 – Discrepancy Investigation Agent](./assets/03_DiscrepencyInvestigation%20Agent.png)
+4. [04 – Quick Form: Human Review](./assets/04_QuickForm.png)
+5. [05 – Successful Debug Execution](./assets/05_SucessfulDebuggingExecution.png)
+6. [06 – Generated Review Email](./assets/06_Generated%20Email.png)
 
 These screenshots are evidence of the workflow configuration and a sample debug run in UiPath Studio. They do not represent a public deployment.
 
