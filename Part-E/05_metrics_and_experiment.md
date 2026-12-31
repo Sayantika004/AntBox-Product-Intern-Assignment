@@ -1,146 +1,107 @@
 # 05 – Metrics and Experiment
 
-## 1. Product and Experiment Goal
+## 1. Purpose
 
-**Product:** InvoiceTrust AI
+This document explains how I would evaluate InvoiceTrust AI in a future pilot.
 
-The goal is to determine whether InvoiceTrust AI helps Finance and Operations users review vendor invoices more efficiently without allowing incorrect AI-extracted information to pass unnoticed.
-
-The metrics and thresholds in this document are **proposed targets for a future pilot**. They are not measured results from the current UiPath prototype.
+**Important:** I have not conducted this experiment or collected the data described below. The metrics, targets and decision rules are proposed plans for future evaluation. They are not results from my current prototype.
 
 ## 2. North Star Metric
 
-**North Star Metric: Number of invoices completed with human verification per active team per week.**
+**Proposed metric: Number of invoices reviewed by a person with the help of InvoiceTrust AI each week.**
 
-An invoice counts as completed only when:
-- The invoice information has been extracted and checked.
-- Any flagged discrepancy has been reviewed by a person.
-- The reviewer has recorded a final review decision.
-
-This metric focuses on useful, completed invoice reviews rather than the number of invoices merely uploaded or processed by AI.
+This would show whether the product is helping users complete invoice reviews. The current prototype does not automatically collect this weekly metric.
 
 ## 3. Activation Metric
 
-**Metric: First-review activation rate**
+**Proposed metric: First successful invoice review.**
 
-**Definition:** The percentage of new users who complete at least one invoice review, including checking the extracted details and recording a review decision, within 7 days of their first use.
+I would measure the percentage of new users who complete their first invoice review with the help of the workflow within 7 days of trying it.
 
-**Formula:**
+**Proposed target:** 70% of new users.
 
-`Activation Rate = (New users completing a first verified review within 7 days ÷ Total new users) × 100`
-
-**Proposed target:** At least 70% of new users complete their first verified review within 7 days.
-
-**Why it matters:** This shows whether users can reach the first useful result without getting stuck during setup or the first invoice review.
+This would help show whether users can understand and use the workflow to reach a useful result.
 
 ## 4. Retention Metric
 
-**Metric: Week-3 retained-user rate**
+**Proposed metric: Week-3 returning users.**
 
-**Definition:** The percentage of users who completed their first verified invoice review and then completed at least one more verified invoice review during Week 3 after activation.
+I would measure the percentage of users who return and review at least one more invoice during their third week after first using the product.
 
-**Formula:**
+**Proposed target:** 50% of activated users.
 
-`Week-3 Retention = (Activated users completing a verified review in Week 3 ÷ Total activated users in the cohort) × 100`
-
-**Proposed target:** At least 50% Week-3 retention.
-
-**Why it matters:** The assignment describes a trust problem in which users stop using an AI workflow by Week 3. Measuring repeat verified reviews in Week 3 helps assess whether users continue finding value after their first experience.
+This would help determine whether users continue finding value in the product after their first use.
 
 ## 5. AI Guardrail Metrics
 
-### Guardrail 1: AI Override Rate
+These metrics would help check whether the AI is reliable enough to assist with invoice review.
 
-**Definition:** The percentage of AI recommendations or extracted values that a human reviewer changes or rejects.
+### 5.1 AI Override Rate
 
-**Formula:**
+I would track how often a human reviewer changes or rejects an AI-extracted value or recommendation.
 
-`AI Override Rate = (AI suggestions changed or rejected by reviewers ÷ Total AI suggestions reviewed) × 100`
+**Proposed target:** Below 15%.
 
-**Proposed target:** Below 15% during the pilot.
+A high override rate could indicate that the AI is making mistakes or that users do not trust its suggestions. This metric is not currently tracked in my prototype.
 
-**Why it matters:** A high override rate may indicate that the AI is frequently producing unreliable suggestions or that its recommendations are not sufficiently clear. Every override should be reviewed to understand the reason. A low override rate alone does not prove that the AI is accurate.
+### 5.2 Silent Error Rate
 
-### Guardrail 2: Silent Error Rate
-
-**Definition:** The percentage of audited invoices containing an incorrect AI-extracted critical field that was not identified before the invoice was marked as reviewed.
-
-Critical fields include vendor name, invoice number, currency, subtotal, tax and total amount.
-
-**Formula:**
-
-`Silent Error Rate = (Audited invoices with an undetected critical AI error ÷ Total audited invoices) × 100`
+I would check how often an incorrect critical invoice detail, such as vendor name or total amount, passes through the review process without being noticed.
 
 **Proposed target:** Below 1%.
 
-**Why it matters:** An incorrect value that passes through review without being noticed can create financial and operational risk. A sample of completed invoices must therefore be checked against the original invoice document.
+This would be measured by checking completed invoice records against their original documents. This metric has not been measured in my current project.
 
-## 6. Shadow Mode to Assisted Review Experiment
+## 6. Proposed Shadow Mode to Assisted Review Decision
 
-### Stage 1: Shadow Mode
+**Shadow Mode:** The AI analyses invoices and produces results, but its recommendations are not used to make approval decisions. The existing human process remains responsible.
 
-In Shadow Mode, InvoiceTrust AI analyses invoices and produces extracted details and discrepancy recommendations. These AI outputs are recorded for evaluation but are not used to make or communicate an approval decision. The existing human process remains responsible for the decision.
+**Assisted Review:** The AI displays extracted information and discrepancy warnings to help a human reviewer. The human remains responsible for the final decision.
 
-**Purpose:** Measure extraction quality and identify errors before users rely on AI recommendations.
+### Proposed ship-or-kill rule
 
-### Stage 2: Assisted Review
+I would consider moving from Shadow Mode to a limited Assisted Review pilot only after:
 
-If the Shadow Mode criteria are met, introduce Assisted Review to a limited group of users. The AI displays extracted information, evidence and discrepancy warnings. A human reviewer checks the information and remains responsible for the final decision.
+- At least 200 invoices have been evaluated.
+- The silent error rate is below 1%.
+- The AI override rate is below 15%.
+- These conditions are maintained for four consecutive weeks.
 
-**Purpose:** Test whether AI assistance helps users complete invoice reviews while maintaining human control.
+If these conditions are not met, I would not move to Assisted Review. I would continue testing in Shadow Mode, investigate the errors and improve the workflow.
 
-### Ship-or-Kill Rule
+These are proposed criteria only. I have not run a 200-invoice Shadow Mode experiment, and I have not launched an Assisted Review pilot.
 
-**Decision window:** Four consecutive weeks in Shadow Mode.
+## 7. Current Prototype and Dataset
 
-**Minimum sample:** At least 200 invoices, with a review of critical extracted fields against the original invoice documents.
+The work completed so far is a UiPath Studio/Maestro prototype. It includes:
 
-**Move to Assisted Review only if all of the following are met:**
+- Data Extraction Agent.
+- Discrepancy Investigation Agent.
+- Purchase-order lookup using UiPath Data Fabric.
+- Quick Form for human review.
+- Email-generation step.
+- Debug testing with sample invoice data.
 
-1. The silent error rate is below 1% across the audited invoices.
-2. No unresolved critical vendor, currency or total-amount error is allowed to pass as safe for approval.
-3. The AI override rate is below 15%, and the reasons for overrides have been reviewed.
-4. The criteria remain satisfied during the four-week evaluation window.
+The UiPath Data Fabric `Purchase_Orders` entity currently contains **7 sample purchase-order records**. This is a small dataset used for prototype testing. It is not a 200-invoice evaluation dataset.
 
-**If the criteria are not met:** Do not move to Assisted Review. Continue Shadow Mode, investigate the errors, improve extraction and discrepancy handling, and run another evaluation before making the decision.
+**Purchase Orders dataset screenshot:** [Open the PNG screenshot in the GitHub repository](https://github.com/Sayantika004/AntBox-Product-Intern-Assignment/blob/main/Part-E/assets/07_purchase_orders_dataset.png)
 
-**Important:** Passing these thresholds permits a limited Assisted Review pilot only. It does not permit automatic invoice approval or payment.
+## 8. What Has Not Been Completed
 
-## 7. Measurement Plan
+The following work has not been completed as part of this prototype:
 
-| Metric | Measurement method | Evaluation period |
-|---|---|---|
-| North Star | Count completed invoices with a recorded human review decision | Weekly |
-| Activation | Track new users who complete their first verified review | Within 7 days of first use |
-| Retention | Track activated users who complete another verified review in Week 3 | Week 3 after activation |
-| AI Override Rate | Compare AI suggestions with reviewer changes or rejections | Weekly |
-| Silent Error Rate | Audit completed invoices against their original documents | Weekly; assess at least 200 invoices for the stage decision |
+- Collecting activation and retention data from users.
+- Tracking AI override rate and silent error rate.
+- Testing the workflow on 200 invoices.
+- Running a formal Shadow Mode experiment.
+- Launching an Assisted Review pilot.
+- Measuring the proposed targets.
+- Implementing a complete analytics and persistent audit-tracking system.
 
-## 8. Available Test Dataset and Current Prototype Limitations
+The current prototype has been debug-tested with sample data, but it has not been validated in a live business environment. It does not make real payments.
 
-### Available Purchase-Order Dataset
+## 9. Conclusion
 
-The current UiPath Data Fabric `Purchase_Orders` entity contains **7 purchase-order records**. The visible fields include Freight Amount, Total Amount, Tax Amount, PO Date and Subtotal, alongside other fields in the entity.
+The current prototype demonstrates the main invoice-processing workflow and human-review step. The metrics and experiment described in this document are a plan for how I would evaluate the product in a future pilot. Further testing, data collection and tracking would be required before deciding whether InvoiceTrust AI is reliable enough for Assisted Review.
 
-The workflow uses this entity as the purchase-order reference when comparing an incoming invoice with the corresponding PO. For example, the visible record with a subtotal of 1,260, tax of 100.80 and freight of 35 has a total amount of 1,395.80. This is a sample PO record, not evidence of a 200-invoice evaluation.
 
-**Dataset screenshot:** [View the Purchase_Orders dataset in GitHub](./Part-E/assets/07_purchase_orders_dataset.png)
-
-![UiPath Data Fabric Purchase_Orders dataset showing seven sample records](./Part-E/assets/07_purchase_orders_dataset.png)
-
-### Current Limitations
-
-- The metrics and thresholds in this document are proposed. They have not been measured in a live customer pilot.
-- The available Purchase_Orders entity contains 7 records. This is sufficient for a small prototype demonstration, but not enough to validate performance across a broad range of invoices, vendors or edge cases.
-- The current UiPath prototype has been debug-tested with sample invoice data. It has not been evaluated on the 200-invoice sample required by the proposed Shadow Mode decision rule.
-- Persistent event tracking for activation, retention, overrides and silent errors would need to be implemented before these metrics could be measured reliably.
-- The current prototype does not establish a complete persistent audit log or trust score for every correction.
-- The prototype does not make real payments or automatically approve invoices.
-
-The next step would be to add the required event logging, run a controlled Shadow Mode evaluation with real authorised test data, and use the results to decide whether a limited Assisted Review pilot is safe.
-
----
-
-**File name:** `05_metrics_and_experiment.md`  
-**Assignment section:** Part E – Define how you would prove it works  
-**Marks:** 5
