@@ -33,27 +33,27 @@ The following screenshots show the UiPath workflow and its main components.
 
 ### Complete Invoice Processing Workflow
 
-![Complete Invoice Processing Workflow](assets/01_Workflow.png)
+![Complete Invoice Processing Workflow](./assets/01_Workflow.png)
 
 ### Data Extraction Agent
 
-![Data Extraction Agent](assets/02_DataExtraction%20Agent.png)
+![Data Extraction Agent](./assets/02_DataExtraction%20Agent.png)
 
 ### Discrepancy Investigation Agent
 
-![Discrepancy Investigation Agent](assets/03_DiscrepencyInvestigation%20Agent.png)
+![Discrepancy Investigation Agent](./assets/03_DiscrepencyInvestigation%20Agent.png)
 
 ### Quick Form – Human Review
 
-![Quick Form](assets/04_QuickForm.png)
+![Quick Form](./assets/04_QuickForm.png)
 
 ### Successful Debug Execution
 
-![Successful Debug Execution](assets/05_SucessfulDebuggingExecution.png)
+![Successful Debug Execution](./assets/05_SucessfulDebuggingExecution.png)
 
 ### Generated Review Email
 
-![Generated Review Email](assets/06_Generated%20Email.png)
+![Generated Review Email](./assets/06_Generated%20Email.png)
 
 These screenshots are evidence of the workflow configuration and a sample debug run in UiPath Studio. They do not represent a public deployment.
 
@@ -82,7 +82,7 @@ To inspect the project:
 
 A screen recording of the prototype demonstration is provided here:
 
-**Demo video:** [Add the public Google Drive or video link here]
+**Demo video:** [Watch the InvoiceTrust AI screen recording](https://drive.google.com/file/d/1U65tqrD1u7gWs_PgnWkgKZek1clX-3jW/view?usp=drive_link)
 
 Before submission, make sure the video link is accessible to reviewers without requiring them to request permission.
 
